@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spor Salonu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: #0b1220;
+      color: #e8eef7;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    }
+    .app-sidebar {
+      background-color: #101a2b;
+      border-right: 1px solid #24344a;
+    }
+    .app-card {
+      background-color: #121f31;
+      border: 1px solid #25384e;
+    }
+    .nav-item {
+      color: #aebbd0;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover {
+      background-color: #17283a;
+      color: #e8eef7;
+    }
+    .nav-item.active {
+      background-color: #1d3440;
+      color: #8af0b0;
+      font-weight: 600;
+    }
+    .nav-item b {
+      display: inline-block;
+      width: 24px;
+      color: #83e5aa;
+      text-align: center;
+    }
+    .bar-fill {
+      background: linear-gradient(180deg, #61d99a, #245b4a);
+      border-radius: 6px 6px 0 0;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .bar-fill:hover {
+      filter: brightness(1.18);
+      transform: translateY(-2px);
+    }
+    .quick-btn {
+      background-color: #17283a;
+      border: 1px solid #2a4056;
+      color: #d5e3f2;
+      transition: all 0.15s ease;
+    }
+    .quick-btn:hover {
+      background-color: #1d3440;
+      border-color: #28614b;
+      color: #8af0b0;
+      transform: translateY(-1px);
+    }
+    .pill-amber {
+      background-color: #3b2c20;
+      color: #ffca86;
+    }
+    .pill-green {
+      background-color: #193a30;
+      color: #8ef0b2;
+    }
+    .pill-red {
+      background-color: #3b1f24;
+      color: #ff9ba8;
+    }
+    .btn-primary {
+      background-color: #183b32;
+      color: #8df0b0;
+      border: 1px solid #28614b;
+      transition: all 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: #215044;
+    }
+    .btn-secondary {
+      background-color: #17283a;
+      color: #d5e3f2;
+      border: 1px solid #2a4056;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background-color: #21374f;
+    }
+    .btn-danger {
+      background-color: #3b1f24;
+      color: #ff9ba8;
+      border: 1px solid #693038;
+      transition: all 0.15s ease;
+    }
+    .btn-danger:hover {
+      background-color: #4f282f;
+    }
+    .form-input {
+      background-color: #0b1220;
+      border: 1px solid #2a4056;
+      color: #e8eef7;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #61d99a;
+    }
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @media print {
+      .app-sidebar, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .app-card { background: #fff !important; border: 1px solid #ccc !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+  <!-- Mobil Üst Bar -->
+  <div class="lg:hidden flex items-center justify-between px-4 py-3 app-sidebar border-b border-[#24344a] no-print">
+    <div>
+      <div class="text-lg font-extrabold tracking-wide text-[#eafff2]">SPORTSALONU <span class="text-[#70e1a1]">PRO</span></div>
+    </div>
+    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg btn-secondary text-sm">☰ Menü</button>
+  </div>
+
+  <!-- Sol Menü (Sidebar) -->
+  <aside id="sidebar" class="app-sidebar hidden lg:flex flex-col w-full lg:w-[250px] shrink-0 p-5 lg:p-6 select-none no-print">
+    <div class="hidden lg:block">
+      <div class="text-[19px] font-extrabold tracking-wide text-[#eafff2]">SPORTSALONU <span class="text-[#70e1a1]">PRO</span></div>
+      <div class="text-[11px] text-[#7f91a9] mt-2 mb-7 tracking-wider">BUSINESS MANAGEMENT SUITE · 4.0</div>
+    </div>
+
+    <nav class="space-y-1 flex-1" id="navMenu">
+      <div class="nav-item active flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="dashboard"><b>▦</b><span class="ml-2">Genel Bakış</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="members"><b>♙</b><span class="ml-2">Üye Yönetimi</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="packages"><b>▤</b><span class="ml-2">Üyelik &amp; Paketler</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="payments"><b>₺</b><span class="ml-2">Ödeme &amp; Kasa</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="expenses"><b>↗</b><span class="ml-2">Gider Yönetimi</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="checkins"><b>⌁</b><span class="ml-2">Giriş / Çıkış</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="tasks"><b>♧</b><span class="ml-2">Personel &amp; Görevler</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="reports"><b>▥</b><span class="ml-2">Raporlar</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="settings"><b>⚙</b><span class="ml-2">Sistem Ayarları</span></div>
+    </nav>
+
+    <div class="mt-8 pt-4 border-t border-[#24344a] text-[11px] text-[#71839a] leading-relaxed">
+      ÇOK ŞUBELİ YÖNETİM<br>
+      <span class="text-[#70e1a1]">●</span> Otomatik tarayıcı kaydı aktif
+    </div>
+  </aside>
+
+  <!-- Ana İçerik -->
+  <main class="flex-1 p-5 sm:p-7 lg:p-9 max-w-full overflow-x-hidden">
+    <!-- Üst Başlık ve Şube Seçici -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+      <div>
+        <h1 id="pageTitle" class="text-2xl font-bold text-[#e8eef7]">Genel Bakış</h1>
+        <p id="pageSub" class="text-sm text-[#8fa0b8] mt-1">İşletmenizin bugünkü performans özeti</p>
+      </div>
+      <div class="flex items-center gap-3 bg-[#17283a] border border-[#2a4056] rounded-full px-4 py-2 text-sm text-[#b7c7d9] self-start sm:self-auto no-print">
+        <span class="text-[#70e1a1] text-xs">●</span>
+        <select id="branchSelect" onchange="changeBranch()" class="bg-transparent text-[#e8eef7] outline-none cursor-pointer font-medium">
+          <option value="Merkez Şube" class="bg-[#101a2b] text-[#e8eef7]">Merkez Şube</option>
+          <option value="Doğu Şube" class="bg-[#101a2b] text-[#e8eef7]">Doğu Şube</option>
+          <option value="Batı Şube" class="bg-[#101a2b] text-[#e8eef7]">Batı Şube</option>
+        </select>
+        <span class="text-[#2a4056]">|</span>
+        <span id="todayDate" class="text-[#8fa0b8] text-xs sm:text-sm whitespace-nowrap"></span>
+      </div>
+    </header>
+
+    <!-- 1. GENEL BAKIŞ (DASHBOARD) -->
+    <section id="view-dashboard" class="view-section active">
+      <!-- 4 Canlı KPI Kartı -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div onclick="switchView('members','all')" class="app-card rounded-[14px] p-5 cursor-pointer hover:border-[#28614b] transition">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">TOPLAM ÜYE</div>
+          <div id="kpiTotalMembers" class="text-3xl font-bold my-2.5">0</div>
+          <div class="text-xs text-[#76e3a1]">↗ Tüm üye kayıtları</div>
+        </div>
+        <div onclick="switchView('members','active')" class="app-card rounded-[14px] p-5 cursor-pointer hover:border-[#28614b] transition">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">AKTİF ÜYELİK</div>
+          <div id="kpiActiveMembers" class="text-3xl font-bold my-2.5">0</div>
+          <div class="text-xs text-[#76e3a1]">● Aktif üyelik takibi</div>
+        </div>
+        <div onclick="switchView('payments')" class="app-card rounded-[14px] p-5 cursor-pointer hover:border-[#28614b] transition">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">BU AY TAHSİLAT</div>
+          <div id="kpiRevenue" class="text-3xl font-bold my-2.5">₺0</div>
+          <div class="text-xs text-[#76e3a1]">₺ Ödeme kayıtlarına göre</div>
+        </div>
+        <div onclick="switchView('members','expiring')" class="app-card rounded-[14px] p-5 cursor-pointer hover:border-[#ffca86]/50 transition">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">YENİLENECEK</div>
+          <div id="kpiExpiring" class="text-3xl font-bold my-2.5">0</div>
+          <div class="text-xs text-[#ffca86]">◷ Önümüzdeki 7 gün</div>
+        </div>
+      </div>
+
+      <!-- Finansal Görünüm -->
+      <div class="flex items-center justify-between mt-7 mb-3.5">
+        <h2 class="text-[17px] font-semibold">Finansal görünüm</h2>
+        <span class="text-xs text-[#8fa0b8]">Tıklanabilir canlı grafik</span>
+      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-5 gap-4">
+        <!-- Aylık Tahsilat Trendi -->
+        <div class="app-card rounded-[14px] p-5 xl:col-span-3 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-xs text-[#94a6bd] tracking-wider font-medium">AYLIK TAHSİLAT TRENDİ</div>
+            <div id="chartTooltip" class="text-xs text-[#8af0b0] font-medium h-4"></div>
+          </div>
+          <div id="chartBars" class="h-[180px] flex items-end gap-3 sm:gap-4 pt-6 px-2"></div>
+          <div class="flex justify-around text-[11px] text-[#8093ab] mt-3 font-medium">
+            <span>HAZ</span><span>TEM</span><span>AĞU</span><span>EYL</span><span>EKİ</span><span>KAS</span><span>ARA</span>
+          </div>
+        </div>
+
+        <!-- Takip Gerektirenler -->
+        <div class="app-card rounded-[14px] p-5 xl:col-span-2">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium mb-3">TAKİP GEREKTİRENLER</div>
+          <div onclick="switchView('members','expiring')" class="flex items-center justify-between py-3.5 px-2 border-b border-[#243449] cursor-pointer hover:bg-[#17283a] rounded-lg transition">
+            <span class="text-sm">Üyelik bitişi yaklaşan</span>
+            <span id="alertExpiring" class="pill-amber text-xs px-2.5 py-1 rounded-full font-medium">0 kayıt</span>
+          </div>
+          <div onclick="switchView('members','expired')" class="flex items-center justify-between py-3.5 px-2 border-b border-[#243449] cursor-pointer hover:bg-[#17283a] rounded-lg transition">
+            <span class="text-sm">Süresi dolmuş üyelik</span>
+            <span id="alertExpired" class="pill-red text-xs px-2.5 py-1 rounded-full font-medium">0 kayıt</span>
+          </div>
+          <div onclick="switchView('tasks')" class="flex items-center justify-between py-3.5 px-2 cursor-pointer hover:bg-[#17283a] rounded-lg transition">
+            <span class="text-sm">Bekleyen görev</span>
+            <span id="alertTasks" class="pill-green text-xs px-2.5 py-1 rounded-full font-medium">0 görev</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hızlı İşlemler -->
+      <div class="flex items-center justify-between mt-7 mb-3.5">
+        <h2 class="text-[17px] font-semibold">Hızlı işlemler</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <button onclick="openModal('member')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">＋</span> Yeni üye kaydı</button>
+        <button onclick="openModal('payment')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">₺</span> Tahsilat ekle</button>
+        <button onclick="openModal('expense')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">▤</span> Gider kaydı</button>
+        <button onclick="openModal('checkin')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">⌁</span> Giriş / çıkış</button>
+        <button onclick="openModal('task')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">♧</span> Görev oluştur</button>
+        <button onclick="exportCSV()" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">⇩</span> CSV raporu al</button>
+      </div>
+    </section>
+
+    <!-- 2. ÜYE YÖNETİMİ -->
+    <section id="view-members" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <input id="memberSearch" oninput="renderMembers()" type="text" placeholder="Üye adı veya telefon ara..." class="form-input rounded-lg px-3.5 py-2 text-sm w-full sm:w-64">
+            <select id="memberFilter" onchange="renderMembers()" class="form-input rounded-lg px-3 py-2 text-sm w-full sm:w-44 cursor-pointer">
+              <option value="all">Tümü</option>
+              <option value="active">Aktif</option>
+              <option value="expiring">Yaklaşıyor</option>
+              <option value="expired">Süresi Doldu</option>
+            </select>
+          </div>
+          <button onclick="openModal('member')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer whitespace-nowrap">＋ Yeni Üye Ekle</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Ad Soyad</th>
+                <th class="py-3 px-2">Telefon</th>
+                <th class="py-3 px-2">Paket</th>
+                <th class="py-3 px-2">Bitiş Tarihi</th>
+                <th class="py-3 px-2">Durum</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="membersTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ÜYELİK & PAKETLER -->
+    <section id="view-packages" class="view-section">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Kayıtlı Üyelik Paketleri</h2>
+        <button onclick="openModal('package')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">＋ Yeni Paket</button>
+      </div>
+      <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 4. ÖDEME & KASA -->
+    <section id="view-payments" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-semibold">Tahsilat Kayıtları</h2>
+          <button onclick="openModal('payment')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">＋ Tahsilat Ekle</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Tarih</th>
+                <th class="py-3 px-2">Üye / Açıklama</th>
+                <th class="py-3 px-2">Yöntem</th>
+                <th class="py-3 px-2">Tutar</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GİDER YÖNETİMİ -->
+    <section id="view-expenses" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-semibold">İşletme Giderleri</h2>
+          <button onclick="openModal('expense')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">＋ Gider Ekle</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Tarih</th>
+                <th class="py-3 px-2">Kategori</th>
+                <th class="py-3 px-2">Açıklama</th>
+                <th class="py-3 px-2">Tutar</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="expensesTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GİRİŞ / ÇIKIŞ -->
+    <section id="view-checkins" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-semibold">Salon Giriş / Çıkış Hareketleri</h2>
+          <button onclick="openModal('checkin')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">⌁ Giriş / Çıkış Kaydet</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Saat</th>
+                <th class="py-3 px-2">Üye Adı</th>
+                <th class="py-3 px-2">İşlem Türü</th>
+                <th class="py-3 px-2">Şube</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="checkinsTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PERSONEL & GÖREVLER -->
+    <section id="view-tasks" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-semibold">Personel Görevleri</h2>
+          <button onclick="openModal('task')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">＋ Görev Oluştur</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Görev</th>
+                <th class="py-3 px-2">Sorumlu</th>
+                <th class="py-3 px-2">Son Tarih</th>
+                <th class="py-3 px-2">Durum</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="tasksTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RAPORLAR -->
+    <section id="view-reports" class="view-section">
+      <div id="reportSummary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-5"></div>
+      <div class="app-card rounded-[14px] p-5 no-print">
+        <h3 class="text-base font-semibold mb-1.5">Dışa Aktarım ve Yazdırma</h3>
+        <p class="text-sm text-[#8fa0b8] mb-4">Tüm üye, tahsilat ve gider kayıtlarınızı Excel uyumlu (UTF-8 BOM) CSV dosyası olarak indirebilir veya bu özeti yazdırabilirsiniz.</p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="exportCSV()" class="btn-primary rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer">⇩ Tüm Raporu İndir (CSV)</button>
+          <button onclick="window.print()" class="btn-secondary rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer">🖨 Yazdır</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SİSTEM AYARLARI -->
+    <section id="view-settings" class="view-section">
+      <div class="app-card rounded-[14px] p-6 max-w-xl">
+        <h3 class="text-lg font-semibold mb-2">Sistem ve Veri Yönetimi</h3>
+        <p class="text-sm text-[#8fa0b8] leading-relaxed mb-5">
+          Tüm kayıtlarınız (üyeler, paketler, tahsilatlar, giderler, giriş/çıkış ve görevler) tarayıcınızın yerel hafızasında (<code class="text-[#8af0b0]">localStorage</code>) otomatik olarak saklanır.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openConfirmModal('reset')" class="btn-secondary rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer">↻ Örnek Verilere Sıfırla</button>
+          <button onclick="openConfirmModal('clear')" class="btn-danger rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer">✕ Tüm Verileri Temizle</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-8 text-[11px] text-[#71839a] no-print">
+      SPORTSALONU PRO 4.0 · Tüm düğmeler aktiftir; kayıtlarınız tarayıcınızda otomatik olarak saklanır.
+    </footer>
+  </main>
+
+  <!-- Genel İşlem Modalı -->
+  <div id="modalBg" onclick="if(event.target===this)closeModal()" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="app-card rounded-[14px] p-6 w-full max-w-md shadow-2xl">
+      <h3 id="modalTitle" class="text-lg font-bold mb-4">İşlem</h3>
+      <form id="modalForm" onsubmit="submitModal(event)">
+        <div id="modalFields" class="space-y-3"></div>
+        <div class="flex justify-end gap-2.5 mt-6">
+          <button type="button" onclick="closeModal()" class="btn-secondary rounded-lg px-4 py-2 text-sm cursor-pointer">İptal</button>
+          <button type="submit" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Özel Onay Modalı (confirm() yerine) -->
+  <div id="confirmBg" onclick="if(event.target===this)closeConfirmModal()" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="app-card rounded-[14px] p-6 w-full max-w-sm shadow-2xl">
+      <h3 id="confirmTitle" class="text-lg font-bold mb-2">Onay</h3>
+      <p id="confirmDesc" class="text-sm text-[#8fa0b8] mb-5"></p>
+      <div class="flex justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="btn-secondary rounded-lg px-4 py-2 text-sm cursor-pointer">Vazgeç</button>
+        <button type="button" id="confirmActionBtn" class="btn-danger rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-[#183b32] border border-[#28614b] text-[#8df0b0] px-4 py-3 rounded-xl text-sm font-medium shadow-xl hidden z-50"></div>
+
+  <script>
+    const STORAGE_KEY = 'sporsalonu_pro4_data_v2';
+
+    const defaultData = {
+      branch: 'Merkez Şube',
+      members: [
+        { id: 1, name: 'Ahmet Yılmaz', phone: '0532 100 20 30', pkg: '3 Aylık Gold', end: '2027-03-15', status: 'active' },
+        { id: 2, name: 'Zeynep Kaya', phone: '0544 220 33 44', pkg: '1 Aylık Standart', end: '2027-01-03', status: 'expiring' },
+        { id: 3, name: 'Mehmet Demir', phone: '0555 310 40 50', pkg: '6 Aylık VIP', end: '2026-12-20', status: 'expired' },
+        { id: 4, name: 'Elif Şahin', phone: '0505 410 55 66', pkg: '12 Aylık Platinum', end: '2027-08-10', status: 'active' },
+        { id: 5, name: 'Burak Öztürk', phone: '0533 780 90 12', pkg: '3 Aylık Gold', end: '2027-01-02', status: 'expiring' }
+      ],
+      packages: [
+        { id: 1, name: '1 Aylık Standart', price: 1500, days: 30 },
+        { id: 2, name: '3 Aylık Gold', price: 3900, days: 90 },
+        { id: 3, name: '6 Aylık VIP', price: 6900, days: 180 },
+        { id: 4, name: '12 Aylık Platinum', price: 11500, days: 365 }
+      ],
+      payments: [
+        { id: 1, date: '2026-12-22', desc: 'Ahmet Yılmaz - 3 Aylık Gold', method: 'Kredi Kartı', amount: 3900 },
+        { id: 2, date: '2026-12-25', desc: 'Elif Şahin - 12 Aylık Platinum', method: 'Havale/EFT', amount: 11500 },
+        { id: 3, date: '2026-12-28', desc: 'Zeynep Kaya - 1 Aylık Standart', method: 'Nakit', amount: 1500 }
+      ],
+      expenses: [
+        { id: 1, date: '2026-12-10', category: 'Fatura', desc: 'Elektrik & Su', amount: 4250 },
+        { id: 2, date: '2026-12-15', category: 'Bakım', desc: 'Koşu bandı periyodik servis', amount: 1800 }
+      ],
+      checkins: [
+        { id: 1, time: '10:15', member: 'Ahmet Yılmaz', type: 'Giriş', branch: 'Merkez Şube' },
+        { id: 2, time: '11:40', member: 'Zeynep Kaya', type: 'Çıkış', branch: 'Merkez Şube' },
+        { id: 3, time: '14:05', member: 'Elif Şahin', type: 'Giriş', branch: 'Doğu Şube' }
+      ],
+      tasks: [
+        { id: 1, title: 'Süresi dolan üyeleri ara', owner: 'Recep (Resepsiyon)', due: '2026-12-30', done: false },
+        { id: 2, title: 'Dolap anahtarlarını kontrol et', owner: 'Selin (Eğitmen)', due: '2026-12-29', done: false },
+        { id: 3, title: 'Stüdyo ses sistemini test et', owner: 'Emre (Teknik)', due: '2026-12-28', done: true }
+      ],
+      monthlyTrend: [
+        { label: 'HAZ', pct: 42, amount: 125400 },
+        { label: 'TEM', pct: 55, amount: 164200 },
+        { label: 'AĞU', pct: 49, amount: 146800 },
+        { label: 'EYL', pct: 70, amount: 209500 },
+        { label: 'EKİ', pct: 63, amount: 188900 },
+        { label: 'KAS', pct: 84, amount: 251400 },
+        { label: 'ARA', pct: 95, amount: 284650 }
+      ]
+    };
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    let state = null;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      state = saved ? JSON.parse(saved) : cloneData(defaultData);
+    } catch (e) {
+      state = cloneData(defaultData);
+    }
+
+    let currentModalType = null;
+    let pendingConfirmAction = null;
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        toast('Hafıza kaydı yapılamadı.');
+      }
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('sidebar').classList.toggle('hidden');
+    }
+
+    const viewMeta = {
+      dashboard: ['Genel Bakış', 'İşletmenizin bugünkü performans özeti'],
+      members: ['Üye Yönetimi', 'Üye ekleyin, arayın, yenileyin ve durumlarını yönetin'],
+      packages: ['Üyelik & Paketler', 'Salon paketlerini ve fiyatlarını düzenleyin'],
+      payments: ['Ödeme & Kasa', 'Tahsilat ve kasa hareketleri'],
+      expenses: ['Gider Yönetimi', 'İşletme harcamaları ve faturalar'],
+      checkins: ['Giriş / Çıkış', 'Anlık salon giriş ve çıkış kayıtları'],
+      tasks: ['Personel & Görevler', 'Günlük görev atama ve takip'],
+      reports: ['Raporlar', 'Finansal özet ve CSV dışa aktarım'],
+      settings: ['Sistem Ayarları', 'Yerel veri yönetimi ve sıfırlama']
+    };
+
+    function switchView(name, filterVal) {
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.dataset.view === name);
+      });
+      document.querySelectorAll('.view-section').forEach(v => {
+        v.classList.toggle('active', v.id === 'view-' + name);
+      });
+      document.getElementById('pageTitle').textContent = viewMeta[name][0];
+      document.getElementById('pageSub').textContent = viewMeta[name][1];
+      if (name === 'members' && filterVal) {
+        document.getElementById('memberFilter').value = filterVal;
+      }
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.add('hidden');
+      }
+      renderAll();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(n => {
+      n.addEventListener('click', () => switchView(n.dataset.view));
+    });
+
+    function changeBranch() {
+      state.branch = document.getElementById('branchSelect').value;
+      save();
+      toast('Aktif şube değiştirildi: ' + state.branch);
+    }
+
+    function fmtMoney(n) {
+      return '₺' + Number(n || 0).toLocaleString('tr-TR');
+    }
+
+    function renderAll() {
+      document.getElementById('branchSelect').value = state.branch || 'Merkez Şube';
+
+      const activeCount = state.members.filter(m => m.status === 'active').length;
+      const expiringCount = state.members.filter(m => m.status === 'expiring').length;
+      const expiredCount = state.members.filter(m => m.status === 'expired').length;
+      const pendingTasks = state.tasks.filter(t => !t.done).length;
+      const totalRevenue = state.payments.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const totalExpense = state.expenses.reduce((a, b) => a + Number(b.amount || 0), 0);
+
+      document.getElementById('kpiTotalMembers').textContent = state.members.length.toLocaleString('tr-TR');
+      document.getElementById('kpiActiveMembers').textContent = activeCount.toLocaleString('tr-TR');
+      document.getElementById('kpiRevenue').textContent = fmtMoney(totalRevenue);
+      document.getElementById('kpiExpiring').textContent = expiringCount;
+
+      document.getElementById('alertExpiring').textContent = expiringCount + ' kayıt';
+      document.getElementById('alertExpired').textContent = expiredCount + ' kayıt';
+      document.getElementById('alertTasks').textContent = pendingTasks + ' görev';
+
+      document.getElementById('chartBars').innerHTML = state.monthlyTrend.map(item =>
+        `<div class="bar-fill flex-1 cursor-pointer min-w-[16px]" style="height:${item.pct}%" title="${item.label}: ${fmtMoney(item.amount)}" onclick="selectBar('${item.label}', ${item.amount})"></div>`
+      ).join('');
+
+      renderMembers();
+      renderPackages();
+      renderPayments();
+      renderExpenses();
+      renderCheckins();
+      renderTasks();
+
+      document.getElementById('reportSummary').innerHTML = `
+        <div class="app-card rounded-[14px] p-5">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">TOPLAM TAHSİLAT</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-2 text-[#76e3a1]">${fmtMoney(totalRevenue)}</div>
+        </div>
+        <div class="app-card rounded-[14px] p-5">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">TOPLAM GİDER</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-2 text-[#ff9ba8]">${fmtMoney(totalExpense)}</div>
+        </div>
+        <div class="app-card rounded-[14px] p-5">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">NET KASA</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-2 text-[#e8eef7]">${fmtMoney(totalRevenue - totalExpense)}</div>
+        </div>
+        <div class="app-card rounded-[14px] p-5">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">TOPLAM GİRİŞ/ÇIKIŞ</div>
+          <div class="text-2xl sm:text-3xl font-bold mt-2 text-[#e8eef7]">${state.checkins.length}</div>
+        </div>
+      `;
+    }
+
+    function selectBar(label, amount) {
+      const tip = document.getElementById('chartTooltip');
+      tip.textContent = `${label} 2026: ${fmtMoney(amount)}`;
+      toast(`${label} ayı tahsilat tutarı: ${fmtMoney(amount)}`);
+    }
+
+    function statusPill(s) {
+      if (s === 'active') return '<span class="pill-green text-xs px-2.5 py-1 rounded-full font-medium">Aktif</span>';
+      if (s === 'expiring') return '<span class="pill-amber text-xs px-2.5 py-1 rounded-full font-medium">Yaklaşıyor</span>';
+      return '<span class="pill-red text-xs px-2.5 py-1 rounded-full font-medium">Süresi Doldu</span>';
+    }
+
+    function renderMembers() {
+      const q = (document.getElementById('memberSearch')?.value || '').toLowerCase();
+      const f = document.getElementById('memberFilter')?.value || 'all';
+      const rows = state.members.filter(m =>
+        (f === 'all' || m.status === f) &&
+        (m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q))
+      );
+      document.getElementById('membersTable').innerHTML = rows.length ? rows.map(m => `
+        <tr class="hover:bg-[#17283a]/50 transition">
+          <td class="py-3 px-2 font-semibold">${escapeHtml(m.name)}</td>
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(m.phone)}</td>
+          <td class="py-3 px-2">${escapeHtml(m.pkg)}</td>
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(m.end)}</td>
+          <td class="py-3 px-2">${statusPill(m.status)}</td>
+          <td class="py-3 px-2 text-right whitespace-nowrap space-x-1.5">
+            ${m.status !== 'active' ? `<button onclick="renewMember(${m.id})" class="btn-primary rounded-md px-2.5 py-1 text-xs cursor-pointer">Yenile</button>` : ''}
+            <button onclick="deleteItem('members', ${m.id})" class="btn-danger rounded-md px-2.5 py-1 text-xs cursor-pointer">Sil</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" class="py-6 text-center text-[#8fa0b8]">Kayıt bulunamadı.</td></tr>';
+    }
+
+    function renewMember(id) {
+      const m = state.members.find(x => x.id === id);
+      if (!m) return;
+      const d = new Date();
+      d.setDate(d.getDate() + 30);
+      m.end = d.toISOString().slice(0, 10);
+      m.status = 'active';
+      save();
+      renderAll();
+      toast(`${m.name} üyeliği 30 gün yenilendi.`);
+    }
+
+    function renderPackages() {
+      document.getElementById('packagesGrid').innerHTML = state.packages.length ? state.packages.map(p => `
+        <div class="app-card rounded-[14px] p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-[#94a6bd] tracking-wider font-medium">${p.days} GÜNLÜK PAKET</div>
+            <div class="text-3xl font-bold my-2.5 text-[#8af0b0]">${fmtMoney(p.price)}</div>
+            <div class="text-sm text-[#d5e3f2] mb-4 font-medium">${escapeHtml(p.name)}</div>
+          </div>
+          <button onclick="deleteItem('packages', ${p.id})" class="btn-danger rounded-lg px-3 py-1.5 text-xs cursor-pointer self-start">Paketi Sil</button>
+        </div>
+      `).join('') : '<div class="text-sm text-[#8fa0b8]">Henüz paket eklenmemiş.</div>';
+    }
+
+    function renderPayments() {
+      document.getElementById('paymentsTable').innerHTML = state.payments.length ? state.payments.map(p => `
+        <tr class="hover:bg-[#17283a]/50 transition">
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(p.date)}</td>
+          <td class="py-3 px-2 font-medium">${escapeHtml(p.desc)}</td>
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(p.method)}</td>
+          <td class="py-3 px-2 text-[#76e3a1] font-semibold">${fmtMoney(p.amount)}</td>
+          <td class="py-3 px-2 text-right">
+            <button onclick="deleteItem('payments', ${p.id})" class="btn-danger rounded-md px-2.5 py-1 text-xs cursor-pointer">Sil</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="py-6 text-center text-[#8fa0b8]">Tahsilat kaydı yok.</td></tr>';
+    }
+
+    function renderExpenses() {
+      document.getElementById('expensesTable').innerHTML = state.expenses.length ? state.expenses.map(e => `
+        <tr class="hover:bg-[#17283a]/50 transition">
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(e.date)}</td>
+          <td class="py-3 px-2">${escapeHtml(e.category)}</td>
+          <td class="py-3 px-2 font-medium">${escapeHtml(e.desc)}</td>
+          <td class="py-3 px-2 text-[#ff9ba8] font-semibold">${fmtMoney(e.amount)}</td>
+          <td class="py-3 px-2 text-right">
+            <button onclick="deleteItem('expenses', ${e.id})" class="btn-danger rounded-md px-2.5 py-1 text-xs cursor-pointer">Sil</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="py-6 text-center text-[#8fa0b8]">Gider kaydı yok.</td></tr>';
+    }
+
+    function renderCheckins() {
+      document.getElementById('checkinsTable').innerHTML = state.checkins.length ? state.checkins.map(c => `
+        <tr class="hover:bg-[#17283a]/50 transition">
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(c.time)}</td>
+          <td class="py-3 px-2 font-semibold">${escapeHtml(c.member)}</td>
+          <td class="py-3 px-2"><span class="${c.type === 'Giriş' ? 'pill-green' : 'pill-amber'} text-xs px-2.5 py-1 rounded-full font-medium">${escapeHtml(c.type)}</span></td>
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(c.branch)}</td>
+          <td class="py-3 px-2 text-right">
+            <button onclick="deleteItem('checkins', ${c.id})" class="btn-danger rounded-md px-2.5 py-1 text-xs cursor-pointer">Sil</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="py-6 text-center text-[#8fa0b8]">Giriş/çıkış kaydı yok.</td></tr>';
+    }
+
+    function renderTasks() {
+      document.getElementById('tasksTable').innerHTML = state.tasks.length ? state.tasks.map(t => `
+        <tr class="hover:bg-[#17283a]/50 transition">
+          <td class="py-3 px-2 font-medium ${t.done ? 'line-through opacity-50' : ''}">${escapeHtml(t.title)}</td>
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(t.owner)}</td>
+          <td class="py-3 px-2 text-[#b7c7d9]">${escapeHtml(t.due)}</td>
+          <td class="py-3 px-2"><span class="${t.done ? 'pill-green' : 'pill-amber'} text-xs px-2.5 py-1 rounded-full font-medium">${t.done ? 'Tamamlandı' : 'Bekliyor'}</span></td>
+          <td class="py-3 px-2 text-right whitespace-nowrap space-x-1.5">
+            <button onclick="toggleTask(${t.id})" class="btn-secondary rounded-md px-2.5 py-1 text-xs cursor-pointer">${t.done ? 'Geri Al' : 'Tamamla'}</button>
+            <button onclick="deleteItem('tasks', ${t.id})" class="btn-danger rounded-md px-2.5 py-1 text-xs cursor-pointer">Sil</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="py-6 text-center text-[#8fa0b8]">Görev bulunamadı.</td></tr>';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function deleteItem(collection, id) {
+      state[collection] = state[collection].filter(x => x.id !== id);
+      save();
+      renderAll();
+      toast('Kayıt silindi.');
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      save();
+      renderAll();
+      toast('Görev durumu güncellendi.');
+    }
+
+    function openModal(type) {
+      currentModalType = type;
+      const title = document.getElementById('modalTitle');
+      const fields = document.getElementById('modalFields');
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (type === 'member') {
+        title.textContent = 'Yeni Üye Kaydı';
+        const pkgOpts = state.packages.length
+          ? state.packages.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join('')
+          : '<option value="Standart">Standart</option>';
+        fields.innerHTML = `
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Ad Soyad</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" name="name" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Telefon</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" name="phone" placeholder="05xx xxx xx xx" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Paket</label><select class="form-input w-full rounded-lg px-3 py-2 text-sm" name="pkg">${pkgOpts}</select></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Bitiş Tarihi</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" type="date" name="end" value="2027-03-28" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Durum</label><select class="form-input w-full rounded-lg px-3 py-2 text-sm" name="status"><option value="active">Aktif</option><option value="expiring">Yaklaşıyor</option><option value="expired">Süresi Doldu</option></select></div>`;
+      } else if (type === 'package') {
+        title.textContent = 'Yeni Paket Ekle';
+        fields.innerHTML = `
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Paket Adı</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" name="name" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Fiyat (₺)</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" type="number" name="price" min="0" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Süre (Gün)</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" type="number" name="days" value="30" min="1" required></div>`;
+      } else if (type === 'payment') {
+        title.textContent = 'Tahsilat Ekle';
+        fields.innerHTML = `
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Tarih</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" type="date" name="date" value="${today}" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Üye / Açıklama</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" name="desc" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Ödeme Yöntemi</label><select class="form-input w-full rounded-lg px-3 py-2 text-sm" name="method"><option>Nakit</option><option>Kredi Kartı</option><option>Havale/EFT</option></select></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Tutar (₺)</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" type="number" name="amount" min="1" required></div>`;
+      } else if (type === 'expense') {
+        title.textContent = 'Gider Kaydı Ekle';
+        fields.innerHTML = `
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Tarih</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" type="date" name="date" value="${today}" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Kategori</label><select class="form-input w-full rounded-lg px-3 py-2 text-sm" name="category"><option>Fatura</option><option>Kira</option><option>Personel</option><option>Bakım</option><option>Diğer</option></select></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Açıklama</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" name="desc" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Tutar (₺)</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" type="number" name="amount" min="1" required></div>`;
+      } else if (type === 'checkin') {
+        title.textContent = 'Giriş / Çıkış Kaydet';
+        fields.innerHTML = `
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Üye Adı</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" name="member" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">İşlem Türü</label><select class="form-input w-full rounded-lg px-3 py-2 text-sm" name="type"><option>Giriş</option><option>Çıkış</option></select></div>`;
+      } else if (type === 'task') {
+        title.textContent = 'Yeni Görev Oluştur';
+        fields.innerHTML = `
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Görev Başlığı</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" name="title" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Sorumlu Personel</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" name="owner" required></div>
+          <div><label class="block text-xs text-[#94a6bd] mb-1">Son Tarih</label><input class="form-input w-full rounded-lg px-3 py-2 text-sm" type="date" name="due" value="${today}" required></div>`;
+      }
+
+      document.getElementById('modalBg').classList.remove('hidden');
+      document.getElementById('modalBg').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').classList.add('hidden');
+      document.getElementById('modalBg').classList.remove('flex');
+    }
+
+    function submitModal(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const obj = Object.fromEntries(fd.entries());
+      obj.id = Date.now();
+
+      if (currentModalType === 'member') {
+        state.members.unshift(obj);
+      } else if (currentModalType === 'package') {
+        obj.price = Number(obj.price);
+        obj.days = Number(obj.days);
+        state.packages.push(obj);
+      } else if (currentModalType === 'payment') {
+        obj.amount = Number(obj.amount);
+        state.payments.unshift(obj);
+      } else if (currentModalType === 'expense') {
+        obj.amount = Number(obj.amount);
+        state.expenses.unshift(obj);
+      } else if (currentModalType === 'checkin') {
+        const now = new Date();
+        obj.time = now.toTimeString().slice(0, 5);
+        obj.branch = state.branch;
+        state.checkins.unshift(obj);
+      } else if (currentModalType === 'task') {
+        obj.done = false;
+        state.tasks.unshift(obj);
+      }
+
+      save();
+      closeModal();
+      renderAll();
+      toast('Kayıt başarıyla eklendi.');
+    }
+
+    function exportCSV() {
+      const lines = ['Tür,Tarih,Ad/Açıklama,Detay,Tutar'];
+      state.members.forEach(m => lines.push(`Üye,${m.end},"${m.name}","${m.pkg}",`));
+      state.payments.forEach(p => lines.push(`Tahsilat,${p.date},"${p.desc}","${p.method}",${p.amount}`));
+      state.expenses.forEach(e => lines.push(`Gider,${e.date},"${e.desc}","${e.category}",-${e.amount}`));
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'SporSalonu_Pro4_Rapor.csv';
+      a.click();
+      toast('CSV raporu indirildi.');
+    }
+
+    function openConfirmModal(action) {
+      pendingConfirmAction = action;
+      const title = document.getElementById('confirmTitle');
+      const desc = document.getElementById('confirmDesc');
+      if (action === 'reset') {
+        title.textContent = 'Örnek Verilere Sıfırla';
+        desc.textContent = 'Mevcut kayıtlarınız silinecek ve başlangıçtaki örnek veriler geri yüklenecektir. Onaylıyor musunuz?';
+      } else {
+        title.textContent = 'Tüm Verileri Temizle';
+        desc.textContent = 'Tüm üyeler, ödemeler, giderler ve görevler kalıcı olarak silinecektir. Onaylıyor musunuz?';
+      }
+      document.getElementById('confirmBg').classList.remove('hidden');
+      document.getElementById('confirmBg').classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmBg').classList.add('hidden');
+      document.getElementById('confirmBg').classList.remove('flex');
+      pendingConfirmAction = null;
+    }
+
+    document.getElementById('confirmActionBtn').addEventListener('click', () => {
+      if (pendingConfirmAction === 'reset') {
+        state = cloneData(defaultData);
+        save();
+        renderAll();
+        toast('Örnek veriler başarıyla yüklendi.');
+      } else if (pendingConfirmAction === 'clear') {
+        state = {
+          branch: state.branch,
+          members: [],
+          packages: [],
+          payments: [],
+          expenses: [],
+          checkins: [],
+          tasks: [],
+          monthlyTrend: defaultData.monthlyTrend
+        };
+        save();
+        renderAll();
+        toast('Tüm yerel veriler temizlendi.');
+      }
+      closeConfirmModal();
+    });
+
+    // Başlangıç tarihi ve ilk çizim
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('tr-TR', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    });
+    renderAll();
+  </script>
+</body>
+</html>
