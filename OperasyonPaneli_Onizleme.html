@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPORTSALONU PRO 4.0 — Spor Salonu Yönetim Paneli</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: #0b1220;
+      color: #e8eef7;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    }
+    .app-sidebar {
+      background-color: #101a2b;
+      border-right: 1px solid #24344a;
+    }
+    .app-card {
+      background-color: #121f31;
+      border: 1px solid #25384e;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid #28614b;
+      min-height: 230px;
+    }
+    .hero-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.5);
+      transition: transform 0.6s ease;
+    }
+    .hero-banner:hover img {
+      transform: scale(1.03);
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(11,18,32,0.92) 0%, rgba(11,18,32,0.62) 55%, rgba(11,18,32,0.2) 100%);
+    }
+    .facility-card img {
+      transition: transform 0.45s ease;
+    }
+    .facility-card:hover img {
+      transform: scale(1.06);
+    }
+    .nav-item {
+      color: #aebbd0;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover {
+      background-color: #17283a;
+      color: #e8eef7;
+    }
+    .nav-item.active {
+      background-color: #1d3440;
+      color: #8af0b0;
+      font-weight: 600;
+    }
+    .nav-item b {
+      display: inline-block;
+      width: 24px;
+      color: #83e5aa;
+      text-align: center;
+    }
+    .bar-fill {
+      background: linear-gradient(180deg, #61d99a, #245b4a);
+      border-radius: 6px 6px 0 0;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .bar-fill:hover {
+      filter: brightness(1.18);
+      transform: translateY(-2px);
+    }
+    .quick-btn {
+      background-color: #17283a;
+      border: 1px solid #2a4056;
+      color: #d5e3f2;
+      transition: all 0.15s ease;
+    }
+    .quick-btn:hover {
+      background-color: #1d3440;
+      border-color: #28614b;
+      color: #8af0b0;
+      transform: translateY(-1px);
+    }
+    .pill-amber { background-color: #3b2c20; color: #ffca86; }
+    .pill-green { background-color: #193a30; color: #8ef0b2; }
+    .pill-red   { background-color: #3b1f24; color: #ff9ba8; }
+    .btn-primary {
+      background-color: #183b32;
+      color: #8df0b0;
+      border: 1px solid #28614b;
+      transition: all 0.15s ease;
+    }
+    .btn-primary:hover { background-color: #215044; }
+    .btn-secondary {
+      background-color: #17283a;
+      color: #d5e3f2;
+      border: 1px solid #2a4056;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover { background-color: #21374f; }
+    .btn-danger {
+      background-color: #3b1f24;
+      color: #ff9ba8;
+      border: 1px solid #693038;
+      transition: all 0.15s ease;
+    }
+    .btn-danger:hover { background-color: #4f282f; }
+    .form-input {
+      background-color: #0b1220;
+      border: 1px solid #2a4056;
+      color: #e8eef7;
+    }
+    .form-input:focus { outline: none; border-color: #61d99a; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    @media print {
+      .app-sidebar, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .app-card { background: #fff !important; border: 1px solid #ccc !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+  <!-- Mobil Üst Bar -->
+  <div class="lg:hidden flex items-center justify-between px-4 py-3 app-sidebar border-b border-[#24344a] no-print">
+    <div>
+      <div class="text-lg font-extrabold tracking-wide text-[#eafff2]">SPORTSALONU <span class="text-[#70e1a1]">PRO</span></div>
+    </div>
+    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg btn-secondary text-sm">☰ Menü</button>
+  </div>
+
+  <!-- Sol Menü (Sidebar) -->
+  <aside id="sidebar" class="app-sidebar hidden lg:flex flex-col w-full lg:w-[255px] shrink-0 p-5 lg:p-6 select-none no-print">
+    <div class="hidden lg:block">
+      <div class="text-[19px] font-extrabold tracking-wide text-[#eafff2]">SPORTSALONU <span class="text-[#70e1a1]">PRO</span></div>
+      <div class="text-[11px] text-[#7f91a9] mt-2 mb-6 tracking-wider">BUSINESS MANAGEMENT SUITE · 4.0</div>
+    </div>
+
+    <nav class="space-y-1 flex-1" id="navMenu">
+      <div class="nav-item active flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="dashboard"><b>▦</b><span class="ml-2">Genel Bakış</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="members"><b>♙</b><span class="ml-2">Üye Yönetimi</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="packages"><b>▤</b><span class="ml-2">Üyelik &amp; Paketler</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="payments"><b>₺</b><span class="ml-2">Ödeme &amp; Kasa</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="expenses"><b>↗</b><span class="ml-2">Gider Yönetimi</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="checkins"><b>⌁</b><span class="ml-2">Giriş / Çıkış</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="tasks"><b>♧</b><span class="ml-2">Personel &amp; Görevler</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="reports"><b>▥</b><span class="ml-2">Raporlar</span></div>
+      <div class="nav-item flex items-center px-3.5 py-3 rounded-[9px] cursor-pointer text-sm" data-view="settings"><b>⚙</b><span class="ml-2">Sistem Ayarları</span></div>
+    </nav>
+
+    <!-- Sidebar Yönetici Mini Kartı -->
+    <div class="mt-6 pt-4 border-t border-[#24344a] flex items-center gap-3">
+      <img src="egitmen1.jpeg" alt="Yönetici" class="w-10 h-10 rounded-full object-cover object-top border border-[#28614b]">
+      <div class="leading-tight">
+        <div class="text-xs font-semibold text-[#e8eef7]">Salon Yöneticisi</div>
+        <div class="text-[11px] text-[#70e1a1]">● Çevrimiçi</div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-[11px] text-[#71839a] leading-relaxed">
+      ÇOK ŞUBELİ YÖNETİM<br>
+      <span class="text-[#70e1a1]">●</span> Otomatik tarayıcı kaydı aktif
+    </div>
+  </aside>
+
+  <!-- Ana İçerik -->
+  <main class="flex-1 p-5 sm:p-7 lg:p-9 max-w-full overflow-x-hidden">
+    <!-- Üst Başlık ve Şube Seçici -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 id="pageTitle" class="text-2xl font-bold text-[#e8eef7]">Genel Bakış</h1>
+        <p id="pageSub" class="text-sm text-[#8fa0b8] mt-1">İşletmenizin bugünkü performans özeti</p>
+      </div>
+      <div class="flex items-center gap-3 bg-[#17283a] border border-[#2a4056] rounded-full px-4 py-2 text-sm text-[#b7c7d9] self-start sm:self-auto no-print">
+        <span class="text-[#70e1a1] text-xs">●</span>
+        <select id="branchSelect" onchange="changeBranch()" class="bg-transparent text-[#e8eef7] outline-none cursor-pointer font-medium">
+          <option value="Merkez Şube" class="bg-[#101a2b] text-[#e8eef7]">Merkez Şube</option>
+          <option value="Doğu Şube" class="bg-[#101a2b] text-[#e8eef7]">Doğu Şube</option>
+          <option value="Batı Şube" class="bg-[#101a2b] text-[#e8eef7]">Batı Şube</option>
+        </select>
+        <span class="text-[#2a4056]">|</span>
+        <span id="todayDate" class="text-[#8fa0b8] text-xs sm:text-sm whitespace-nowrap"></span>
+      </div>
+    </header>
+
+    <!-- 1. GENEL BAKIŞ (DASHBOARD) -->
+    <section id="view-dashboard" class="view-section active">
+
+      <!-- Gerçek Görselli Hero Banner -->
+      <div class="hero-banner mb-6 shadow-xl">
+        <img src="hero-gym.jpeg" alt="Modern Spor Salonu">
+        <div class="hero-overlay p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 min-h-[230px]">
+          <div class="max-w-xl">
+            <span class="inline-block text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full bg-[#193a30]/90 text-[#8ef0b2] border border-[#28614b] mb-3">
+              ● Spor Salonu Yönetim &amp; Performans Merkezi
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+              Gücünü Keşfet, <span class="text-[#70e1a1]">İşletmeni Yönet.</span>
+            </h2>
+            <p class="text-sm text-[#cbd8e8] mt-2">
+              Anlık üye takibi, tahsilat trendleri, tesis doluluk durumu ve eğitmen kadrosu tek panelde.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0 no-print">
+            <button onclick="openModal('member')" class="btn-primary rounded-lg px-4 py-2.5 text-sm font-semibold cursor-pointer shadow-lg">＋ Yeni Üye Kaydı</button>
+            <button onclick="switchView('packages')" class="btn-secondary rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer bg-[#101a2b]/80">Paketleri Gör</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Canlı KPI Kartı -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div onclick="switchView('members','all')" class="app-card rounded-[14px] p-5 cursor-pointer hover:border-[#28614b]">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">TOPLAM ÜYE</div>
+          <div id="kpiTotalMembers" class="text-3xl font-bold my-2.5">0</div>
+          <div class="text-xs text-[#76e3a1]">↗ Tüm üye kayıtları</div>
+        </div>
+        <div onclick="switchView('members','active')" class="app-card rounded-[14px] p-5 cursor-pointer hover:border-[#28614b]">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">AKTİF ÜYELİK</div>
+          <div id="kpiActiveMembers" class="text-3xl font-bold my-2.5">0</div>
+          <div class="text-xs text-[#76e3a1]">● Aktif üyelik takibi</div>
+        </div>
+        <div onclick="switchView('payments')" class="app-card rounded-[14px] p-5 cursor-pointer hover:border-[#28614b]">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">BU AY TAHSİLAT</div>
+          <div id="kpiRevenue" class="text-3xl font-bold my-2.5">₺0</div>
+          <div class="text-xs text-[#76e3a1]">₺ Ödeme kayıtlarına göre</div>
+        </div>
+        <div onclick="switchView('members','expiring')" class="app-card rounded-[14px] p-5 cursor-pointer hover:border-[#ffca86]/50">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium">YENİLENECEK</div>
+          <div id="kpiExpiring" class="text-3xl font-bold my-2.5">0</div>
+          <div class="text-xs text-[#ffca86]">◷ Önümüzdeki 7 gün</div>
+        </div>
+      </div>
+
+      <!-- Tesis & Antrenman Alanları (Gerçek Görselli) -->
+      <div class="flex items-center justify-between mt-7 mb-3.5">
+        <h2 class="text-[17px] font-semibold">Tesis &amp; Antrenman Alanları</h2>
+        <span class="text-xs text-[#8fa0b8]">Canlı salon bölgeleri</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="facility-card app-card rounded-[14px] overflow-hidden relative h-52 group">
+          <img src="kardiyo.jpeg" alt="Kardiyo Alanı" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b1220] via-[#0b1220]/40 to-transparent p-5 flex flex-col justify-end">
+            <span class="pill-green text-[11px] px-2.5 py-0.5 rounded-full font-medium w-fit mb-2">● Aktif · %68 Dolu</span>
+            <h3 class="text-lg font-bold text-white">Kardiyo &amp; Kondisyon Bölgesi</h3>
+            <p class="text-xs text-[#cbd8e8] mt-0.5">Yeni nesil koşu bantları, kürek ergometreleri ve HIIT alanı</p>
+          </div>
+        </div>
+        <div class="facility-card app-card rounded-[14px] overflow-hidden relative h-52 group">
+          <img src="agirlik.jpeg" alt="Ağırlık ve Güç Alanı" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b1220] via-[#0b1220]/40 to-transparent p-5 flex flex-col justify-end">
+            <span class="pill-amber text-[11px] px-2.5 py-0.5 rounded-full font-medium w-fit mb-2">● Yoğun · %84 Dolu</span>
+            <h3 class="text-lg font-bold text-white">Güç &amp; Serbest Ağırlık Alanı</h3>
+            <p class="text-xs text-[#cbd8e8] mt-0.5">Olimpik barlar, squat rack istasyonları ve dumbbell serisi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finansal Görünüm -->
+      <div class="flex items-center justify-between mt-7 mb-3.5">
+        <h2 class="text-[17px] font-semibold">Finansal görünüm</h2>
+        <span class="text-xs text-[#8fa0b8]">Tıklanabilir canlı grafik</span>
+      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-5 gap-4">
+        <div class="app-card rounded-[14px] p-5 xl:col-span-3 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-xs text-[#94a6bd] tracking-wider font-medium">AYLIK TAHSİLAT TRENDİ</div>
+            <div id="chartTooltip" class="text-xs text-[#8af0b0] font-medium h-4"></div>
+          </div>
+          <div id="chartBars" class="h-[180px] flex items-end gap-3 sm:gap-4 pt-6 px-2"></div>
+          <div class="flex justify-around text-[11px] text-[#8093ab] mt-3 font-medium">
+            <span>HAZ</span><span>TEM</span><span>AĞU</span><span>EYL</span><span>EKİ</span><span>KAS</span><span>ARA</span>
+          </div>
+        </div>
+
+        <div class="app-card rounded-[14px] p-5 xl:col-span-2">
+          <div class="text-xs text-[#94a6bd] tracking-wider font-medium mb-3">TAKİP GEREKTİRENLER</div>
+          <div onclick="switchView('members','expiring')" class="flex items-center justify-between py-3.5 px-2 border-b border-[#243449] cursor-pointer hover:bg-[#17283a] rounded-lg transition">
+            <span class="text-sm">Üyelik bitişi yaklaşan</span>
+            <span id="alertExpiring" class="pill-amber text-xs px-2.5 py-1 rounded-full font-medium">0 kayıt</span>
+          </div>
+          <div onclick="switchView('members','expired')" class="flex items-center justify-between py-3.5 px-2 border-b border-[#243449] cursor-pointer hover:bg-[#17283a] rounded-lg transition">
+            <span class="text-sm">Süresi dolmuş üyelik</span>
+            <span id="alertExpired" class="pill-red text-xs px-2.5 py-1 rounded-full font-medium">0 kayıt</span>
+          </div>
+          <div onclick="switchView('tasks')" class="flex items-center justify-between py-3.5 px-2 cursor-pointer hover:bg-[#17283a] rounded-lg transition">
+            <span class="text-sm">Bekleyen görev</span>
+            <span id="alertTasks" class="pill-green text-xs px-2.5 py-1 rounded-full font-medium">0 görev</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eğitmen Kadrosu -->
+      <div class="flex items-center justify-between mt-7 mb-3.5">
+        <h2 class="text-[17px] font-semibold">Uzman Eğitmen Kadrosu</h2>
+        <button onclick="switchView('tasks')" class="text-xs text-[#70e1a1] hover:underline cursor-pointer">Görevleri gör →</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="app-card rounded-[14px] p-4 flex items-center gap-4 hover:border-[#28614b]">
+          <img src="egitmen1.jpeg" alt="Emre Kaya" class="w-16 h-16 rounded-full object-cover object-top border-2 border-[#28614b] shrink-0">
+          <div>
+            <div class="font-bold text-[#e8eef7]">Emre Kaya</div>
+            <div class="text-xs text-[#70e1a1] font-medium">Baş Antrenör · Vücut Geliştirme</div>
+            <div class="text-xs text-[#8fa0b8] mt-1">Vardiya: 08:00 – 16:00 · Merkez Şube</div>
+          </div>
+        </div>
+        <div class="app-card rounded-[14px] p-4 flex items-center gap-4 hover:border-[#28614b]">
+          <img src="egitmen2.jpeg" alt="Selin Demir" class="w-16 h-16 rounded-full object-cover object-top border-2 border-[#28614b] shrink-0">
+          <div>
+            <div class="font-bold text-[#e8eef7]">Selin Demir</div>
+            <div class="text-xs text-[#70e1a1] font-medium">Fonksiyonel Antrenman &amp; Pilates</div>
+            <div class="text-xs text-[#8fa0b8] mt-1">Vardiya: 12:00 – 20:00 · Merkez Şube</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hızlı İşlemler -->
+      <div class="flex items-center justify-between mt-7 mb-3.5">
+        <h2 class="text-[17px] font-semibold">Hızlı işlemler</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <button onclick="openModal('member')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">＋</span> Yeni üye kaydı</button>
+        <button onclick="openModal('payment')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">₺</span> Tahsilat ekle</button>
+        <button onclick="openModal('expense')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">▤</span> Gider kaydı</button>
+        <button onclick="openModal('checkin')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">⌁</span> Giriş / çıkış</button>
+        <button onclick="openModal('task')" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">♧</span> Görev oluştur</button>
+        <button onclick="exportCSV()" class="quick-btn rounded-[10px] p-4 text-left text-sm font-medium flex items-center gap-3 cursor-pointer"><span class="text-[#70e1a1] text-base">⇩</span> CSV raporu al</button>
+      </div>
+    </section>
+
+    <!-- 2. ÜYE YÖNETİMİ -->
+    <section id="view-members" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <input id="memberSearch" oninput="renderMembers()" type="text" placeholder="Üye adı veya telefon ara..." class="form-input rounded-lg px-3.5 py-2 text-sm w-full sm:w-64">
+            <select id="memberFilter" onchange="renderMembers()" class="form-input rounded-lg px-3 py-2 text-sm w-full sm:w-44 cursor-pointer">
+              <option value="all">Tümü</option>
+              <option value="active">Aktif</option>
+              <option value="expiring">Yaklaşıyor</option>
+              <option value="expired">Süresi Doldu</option>
+            </select>
+          </div>
+          <button onclick="openModal('member')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer whitespace-nowrap">＋ Yeni Üye Ekle</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Ad Soyad</th>
+                <th class="py-3 px-2">Telefon</th>
+                <th class="py-3 px-2">Paket</th>
+                <th class="py-3 px-2">Bitiş Tarihi</th>
+                <th class="py-3 px-2">Durum</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="membersTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ÜYELİK & PAKETLER -->
+    <section id="view-packages" class="view-section">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Kayıtlı Üyelik Paketleri</h2>
+        <button onclick="openModal('package')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">＋ Yeni Paket</button>
+      </div>
+      <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 4. ÖDEME & KASA -->
+    <section id="view-payments" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-semibold">Tahsilat Kayıtları</h2>
+          <button onclick="openModal('payment')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">＋ Tahsilat Ekle</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Tarih</th>
+                <th class="py-3 px-2">Üye / Açıklama</th>
+                <th class="py-3 px-2">Yöntem</th>
+                <th class="py-3 px-2">Tutar</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GİDER YÖNETİMİ -->
+    <section id="view-expenses" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-semibold">İşletme Giderleri</h2>
+          <button onclick="openModal('expense')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">＋ Gider Ekle</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Tarih</th>
+                <th class="py-3 px-2">Kategori</th>
+                <th class="py-3 px-2">Açıklama</th>
+                <th class="py-3 px-2">Tutar</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="expensesTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GİRİŞ / ÇIKIŞ -->
+    <section id="view-checkins" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-semibold">Salon Giriş / Çıkış Hareketleri</h2>
+          <button onclick="openModal('checkin')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">⌁ Giriş / Çıkış Kaydet</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Saat</th>
+                <th class="py-3 px-2">Üye Adı</th>
+                <th class="py-3 px-2">İşlem Türü</th>
+                <th class="py-3 px-2">Şube</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="checkinsTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PERSONEL & GÖREVLER -->
+    <section id="view-tasks" class="view-section">
+      <div class="app-card rounded-[14px] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-semibold">Personel Görevleri</h2>
+          <button onclick="openModal('task')" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">＋ Görev Oluştur</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#243449] text-xs text-[#94a6bd] uppercase">
+                <th class="py-3 px-2">Görev</th>
+                <th class="py-3 px-2">Sorumlu</th>
+                <th class="py-3 px-2">Son Tarih</th>
+                <th class="py-3 px-2">Durum</th>
+                <th class="py-3 px-2 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="tasksTable" class="text-sm divide-y divide-[#243449]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RAPORLAR -->
+    <section id="view-reports" class="view-section">
+      <div id="reportSummary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-5"></div>
+      <div class="app-card rounded-[14px] p-5 no-print">
+        <h3 class="text-base font-semibold mb-1.5">Dışa Aktarım ve Yazdırma</h3>
+        <p class="text-sm text-[#8fa0b8] mb-4">Tüm üye, tahsilat ve gider kayıtlarınızı Excel uyumlu (UTF-8 BOM) CSV dosyası olarak indirebilir veya bu özeti yazdırabilirsiniz.</p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="exportCSV()" class="btn-primary rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer">⇩ Tüm Raporu İndir (CSV)</button>
+          <button onclick="window.print()" class="btn-secondary rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer">🖨 Yazdır</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SİSTEM AYARLARI -->
+    <section id="view-settings" class="view-section">
+      <div class="app-card rounded-[14px] p-6 max-w-xl">
+        <h3 class="text-lg font-semibold mb-2">Sistem ve Veri Yönetimi</h3>
+        <p class="text-sm text-[#8fa0b8] leading-relaxed mb-5">
+          Tüm kayıtlarınız (üyeler, paketler, tahsilatlar, giderler, giriş/çıkış ve görevler) tarayıcınızın yerel hafızasında (<code class="text-[#8af0b0]">localStorage</code>) otomatik olarak saklanır.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openConfirmModal('reset')" class="btn-secondary rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer">↻ Örnek Verilere Sıfırla</button>
+          <button onclick="openConfirmModal('clear')" class="btn-danger rounded-lg px-4 py-2.5 text-sm font-medium cursor-pointer">✕ Tüm Verileri Temizle</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-8 text-[11px] text-[#71839a] no-print">
+      SPORTSALONU PRO 4.0 · Tüm düğmeler aktiftir; kayıtlarınız tarayıcınızda otomatik olarak saklanır.
+    </footer>
+  </main>
+
+  <!-- Genel İşlem Modalı -->
+  <div id="modalBg" onclick="if(event.target===this)closeModal()" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="app-card rounded-[14px] p-6 w-full max-w-md shadow-2xl">
+      <h3 id="modalTitle" class="text-lg font-bold mb-4">İşlem</h3>
+      <form id="modalForm" onsubmit="submitModal(event)">
+        <div id="modalFields" class="space-y-3"></div>
+        <div class="flex justify-end gap-2.5 mt-6">
+          <button type="button" onclick="closeModal()" class="btn-secondary rounded-lg px-4 py-2 text-sm cursor-pointer">İptal</button>
+          <button type="submit" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium cursor-pointer">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Özel Onay Modalı -->
+  <div id="confirmBg" onclick="if(event.target===this)closeConfirmModal()" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="app-card rounded-[14px] p-6 w-full max-w-sm shadow-2xl">
+      <h3 id="confirmTitle" class="text-lg font-bold mb-2">
